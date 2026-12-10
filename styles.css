@@ -9,22 +9,34 @@
     padding: 0;
 }
 
-/* 2. Brand colors and reusable values */
+/*==============================
+ROOT STYLES
+==================================*/
+
 :root {
     --color-primary: #1B4332;
     --color-secondary: #2D6A4F;
     --color-accent: #D4A72C;
-    --color-gold: #D4A72C; /* Fixes undefined variable across sections */
+    --color-gold: #D4A72C;
 
     --color-background: #F8FAF6;
     --color-white: #FFFFFF;
     --color-text: #24332B;
     --color-muted: #647067;
 
-    --font-body: Arial, Helvetica, sans-serif;
+    /* Change fonts right here anytime */
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
 
     --container-width: 1200px;
     --section-spacing: 80px;
+}
+
+/* Apply heading font to all titles */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    color: var(--color-primary);
 }
 
 /*=================================
