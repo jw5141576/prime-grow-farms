@@ -583,13 +583,14 @@ ABOUT - SECTION
 OUR BRANDS SECTION
 ======================================*/
 
+/* OUR BRANDS SECTION */
 .brands-section {
     background-color: var(--color-background);
 }
 
 .brands-heading {
     max-width: 700px;
-    margin: 0 auto 45px;
+    margin: 0 auto 30px;
     text-align: center;
 }
 
@@ -597,9 +598,37 @@ OUR BRANDS SECTION
     margin-bottom: 14px;
 }
 
-.brands-heading p {
+.brands-heading p:not(.section-eyebrow) {
     color: var(--color-muted);
     font-size: 1.05rem;
+}
+
+/* Filter Tabs */
+.brand-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    padding: 9px 18px;
+    border: 1px solid rgba(27, 67, 50, 0.2);
+    border-radius: 50px;
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
 }
 
 /* Responsive card grid */
@@ -610,20 +639,28 @@ OUR BRANDS SECTION
     gap: 28px;
 }
 
+/* Center the 7th card on desktop when showing all */
+@media (min-width: 951px) {
+    .brands-content:not(.is-filtered) .brand-card:last-child:nth-child(3n + 1) {
+        grid-column: 2;
+    }
+}
+
 /* Individual brand card */
 .brand-card {
     display: flex;
     flex-direction: column;
     min-width: 0;
     padding: 25px;
-    overflow: hidden;
     border: 1px solid rgba(27, 67, 50, 0.1);
     border-radius: 12px;
     background-color: var(--color-white);
     box-shadow: 0 5px 18px rgba(27, 67, 50, 0.05);
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brand-card.is-hidden {
+    display: none;
 }
 
 .brand-card:hover {
@@ -631,43 +668,68 @@ OUR BRANDS SECTION
     box-shadow: 0 14px 30px rgba(27, 67, 50, 0.12);
 }
 
-/* Circular brand logos */
+.brand-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
 .brand-logo-image {
-    width: 100px;
-    height: 100px;
-    margin-bottom: 18px;
+    width: 84px;
+    height: 84px;
     object-fit: contain;
-    object-position: center;
     border-radius: 50%;
     border: 2px solid var(--color-primary);
-    padding: 5px;
+    padding: 4px;
     background-color: var(--color-white);
 }
 
-/* Brand name */
+.brand-tag {
+    padding: 5px 12px;
+    border-radius: 50px;
+    background-color: rgba(45, 106, 79, 0.1);
+    color: var(--color-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
 .brand-card h3 {
-    margin-bottom: 12px;
-    font-size: 1.35rem;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
 }
 
-/* Brand description */
 .brand-card p {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     color: var(--color-muted);
-    font-size: 0.95rem;
-    line-height: 1.75;
+    font-size: 0.94rem;
+    line-height: 1.7;
 }
 
-/* Product image */
 .brand-product-image {
     width: 100%;
-    height: 210px;
+    height: 200px;
     margin-top: auto;
     object-fit: cover;
     border-radius: 8px;
 }
 
-/* Tablet */
+.brand-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 16px;
+    color: var(--color-primary);
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.brand-link:hover {
+    color: var(--color-secondary);
+    transform: translateX(3px);
+}
+
 @media (max-width: 950px) {
     .brands-content {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -675,39 +737,15 @@ OUR BRANDS SECTION
     }
 }
 
-/* Mobile */
 @media (max-width: 600px) {
-    .brands-heading {
-        margin-bottom: 30px;
-    }
-
     .brands-content {
         grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .brand-card {
-        padding: 22px;
-    }
-
-    .brand-product-image {
-        height: 230px;
     }
 }
 
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    .brand-card {
-        transition: none;
-    }
-
-    .brand-card:hover {
-        transform: none;
-    }
-}
-
-
-/*OUR SOLUTIONS SECTION */
+/*=======================================
+OUR SOLUTIONS SECTION 
+========================================*/
 
 .solutions-section {
     background-color: var(--color-background);
