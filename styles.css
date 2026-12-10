@@ -1,4 +1,6 @@
-
+/*=================================
+BASE STYLE BLOCK
+==================================*/
 
 /* 1. Reset and box sizing */
 *,
@@ -9,10 +11,7 @@
     padding: 0;
 }
 
-/*==============================
-ROOT STYLES
-==================================*/
-
+/* 2. Brand colors, fonts, and reusable values */
 :root {
     --color-primary: #1B4332;
     --color-secondary: #2D6A4F;
@@ -24,19 +23,97 @@ ROOT STYLES
     --color-text: #24332B;
     --color-muted: #647067;
 
-    /* Change fonts right here anytime */
-    --font-heading: 'Plus Jakarta Sans', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Plus Jakarta Sans', Arial, sans-serif;
+    --font-body: 'Inter', Arial, sans-serif;
 
     --container-width: 1200px;
     --section-spacing: 80px;
 }
 
-/* Apply heading font to all titles */
-h1, h2, h3, h4 {
+/* 3. Base document styles */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+/* 4. Images and links */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 5. Form controls inherit the site font */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* 6. Reusable content container */
+.container {
+    width: min(90%, var(--container-width));
+    margin-inline: auto;
+}
+
+/* 7. Consistent section spacing */
+section {
+    padding-block: var(--section-spacing);
+}
+
+/* 8. Basic heading styles */
+h1,
+h2,
+h3,
+h4 {
     font-family: var(--font-heading);
     line-height: 1.2;
     color: var(--color-primary);
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+}
+
+h3 {
+    font-size: 1.4rem;
+}
+
+/* 9. Paragraph spacing */
+p {
+    margin-bottom: 1rem;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+/* 10. Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
 }
 
 /*=================================
@@ -502,9 +579,9 @@ ABOUT - SECTION
     .about-content, .about-highlights { grid-template-columns: 1fr; gap: 20px; }
 }
 
-
-
-/* OUR BRANDS SECTION */
+/*======================================
+OUR BRANDS SECTION
+======================================*/
 
 .brands-section {
     background-color: var(--color-background);
